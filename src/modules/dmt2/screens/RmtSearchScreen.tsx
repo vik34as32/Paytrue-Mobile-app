@@ -1,0 +1,213 @@
+import React, { memo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { zodResolver } from '@hookform/resolvers/zod';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Controller, useForm } from 'react-hook-form';
+import { useQueryClient } from '@tanstack/react-query';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { Colors } from '@/constants/colors';
+import { Spacing } from '@/constants/spacing';
+import { FontFamily, FontSize } from '@/constants/typography';
+import { dmt2QueryKeys } from '@/lib/queryClient';
+import { DmtCard, DmtScreen } from '@/modules/dmt/components/DmtScreen';
+import { FormField } from '@/modules/dmt/components/FormField';
+import { GradientButton } from '@/modules/dmt/components/GradientButton';
+import { ProgressStepper } from '@/modules/dmt/components/ProgressStepper';
+import type { Dmt2StackParamList } from '@/modules/dmt2/navigation/types';
+import { dmt2Service } from '@/modules/dmt2/services/dmt2.service';
+import { useDmt2Store } from '@/modules/dmt2/store/dmt2.store';
+import { DMT2_STEPS, stepIndex } from '@/modules/dmt2/types';
+import {
+  rmtSearchSchema,
+  type RmtSearchForm,
+} from '@/modules/dmt2/validations';
+
+type Props = NativeStackScreenProps<Dmt2StackParamList, 'RmtSearch'>;
+
+const RmtSearchScreenComponent = ({ navigation }: Props) => {
+  const [loading, setLoading] = useState(false);
+  const queryClient = useQueryClient();
+  const setRemitter = useDmt2Store(state => state.setRemitter);
+  const setBeneficiaries = useDmt2Store(state => state.setBeneficiaries);
+  const setReferenceKey = useDmt2Store(state => state.setReferenceKey);
+  const setWorkflowStep = useDmt2Store(state => state.setWorkflowStep);
+  const setPendingRegistration = useDmt2Store(
+    state => state.setPendingRegistration,
+  );
+  const showToast = useDmt2Store(state => state.showToast);
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RmtSearchForm>({
+    resolver: zodResolver(rmtSearchSchema),
+    defaultValues: { mobile: '' },
+  });
+
+  const openBeneficiaries = async (mobile: string) => {
+    setWorkflowStep('beneficiary');
+    try {
+      const list = await dmt2Service.listBeneficiaries(mobile);
+      setBeneficiaries(list);
+      queryClient.setQueryData(dmt2QueryKeys.beneficiaries(mobile), list);
+      if (list.length) {
+        showToast(
+          `${list.length} beneficiary account${list.length === 1 ? '' : 's'} loaded`,
+        );
+      }
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : 'Unable to load beneficiaries',
+      );
+    }
+    navigation.navigate('BeneficiaryList');
+  };
+
+  const ensureRemitter = (
+    mobile: string,
+    lookup: Awaited<ReturnType<typeof dmt2Service.lookupRemitter>>,
+    status: string,
+  ) => {
+    if (lookup.remitter?.mobile) {
+      setRemitter({
+        ...lookup.remitter,
+        referenceKey: lookup.referenceKey || lookup.remitter.referenceKey,
+      });
+      return;
+    }
+    setRemitter({
+      customerId: mobile,
+      name: 'Remitter',
+      mobile,
+      aadhaarMasked: '',
+      status,
+      referenceKey: lookup.referenceKey,
+    });
+  };
+
+  const onSearch = handleSubmit(async values => {
+    setLoading(true);
+    setWorkflowStep('search');
+    try {
+      const lookup = await dmt2Service.lookupRemitter(values.mobile);
+      setReferenceKey(lookup.referenceKey);
+
+      if (lookup.remitter?.mobile) {
+        setRemitter({
+          ...lookup.remitter,
+          referenceKey: lookup.referenceKey || lookup.remitter.referenceKey,
+        });
+      }
+
+      switch (lookup.route) {
+        case 'REGISTER':
+          setPendingRegistration(values.mobile);
+          showToast('Registration required');
+          navigation.navigate('CustomerRegistration', {
+            mobile: values.mobile,
+          });
+          return;
+
+        case 'BENEFICIARIES': {
+          const mobile = lookup.remitter?.mobile || values.mobile;
+          ensureRemitter(mobile, lookup, 'ACTIVE');
+          showToast('Remitter ready');
+          await openBeneficiaries(mobile);
+          return;
+        }
+
+        default:
+          if (lookup.remitter?.mobile || lookup.exists) {
+            const mobile = lookup.remitter?.mobile || values.mobile;
+            ensureRemitter(
+              mobile,
+              lookup,
+              lookup.remitter?.status || 'ACTIVE',
+            );
+            await openBeneficiaries(mobile);
+            return;
+          }
+          showToast('Unable to determine next step from backend');
+      }
+    } catch (error) {
+      showToast(
+        error instanceof Error ? error.message : 'Remitter lookup failed',
+      );
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  return (
+    <DmtScreen
+      title="Search Remitter"
+      subtitle="Enter customer mobile number"
+      onBack={() => navigation.goBack()}
+      footer={
+        <GradientButton title="Continue" loading={loading} onPress={onSearch} />
+      }>
+      <ProgressStepper
+        steps={[...DMT2_STEPS]}
+        currentStep={stepIndex('search')}
+      />
+      <DmtCard>
+        <View style={styles.iconWrap}>
+          <MaterialCommunityIcons
+            name="cellphone-check"
+            size={28}
+            color={Colors.primary}
+          />
+        </View>
+        <Text style={styles.heading}>Find Remitter</Text>
+        <Text style={styles.copy}>
+          Enter remitter mobile. If already registered, existing beneficiaries
+          load automatically.
+        </Text>
+        <Controller
+          control={control}
+          name="mobile"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <FormField
+              label="Mobile Number"
+              placeholder="Enter 10-digit mobile"
+              keyboardType="phone-pad"
+              maxLength={10}
+              value={value}
+              onChangeText={text => onChange(text.replace(/\D/g, ''))}
+              onBlur={onBlur}
+              error={errors.mobile?.message}
+            />
+          )}
+        />
+      </DmtCard>
+    </DmtScreen>
+  );
+};
+
+const styles = StyleSheet.create({
+  iconWrap: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: Colors.softBlue,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: Spacing.md,
+  },
+  heading: {
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.xl,
+    color: Colors.heading,
+    marginBottom: Spacing.xs,
+  },
+  copy: {
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.base,
+    color: Colors.body,
+    marginBottom: Spacing.lg,
+    lineHeight: 21,
+  },
+});
+
+export const RmtSearchScreen = memo(RmtSearchScreenComponent);

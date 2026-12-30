@@ -1,0 +1,30 @@
+import type { AepsProvider } from '@/modules/aeps/types';
+import type { UpiAtmHistoryItem } from '@/modules/aeps/types/upiAtm.types';
+
+export type AepsStackParamList = {
+  AepsGate: undefined;
+  SelectDevice: { provider?: AepsProvider } | undefined;
+  DeviceReady: undefined;
+  PlaceFinger: undefined;
+  BiometricSuccess: undefined;
+  AepsDashboard: undefined;
+  SelectBank: undefined;
+  EnterAadhaar: undefined;
+  BalanceEnquiry: undefined;
+  AepsTransactionOtp: undefined;
+  CaptureBio: undefined;
+  AepsProcessing: undefined;
+  AepsSuccess: undefined;
+  AepsLedger: undefined;
+  AepsLedgerDetail: { referenceId: string };
+  UpiAtmMobile: undefined;
+  UpiAtmAmount: undefined;
+  UpiAtmConfirm: undefined;
+  UpiAtmQr: undefined;
+  UpiAtmGuide: undefined;
+  UpiAtmProcessing: undefined;
+  UpiAtmSuccess: undefined;
+  UpiAtmFailed: undefined;
+  UpiAtmLedger: undefined;
+  UpiAtmLedgerDetail: { item: UpiAtmHistoryItem };
+};

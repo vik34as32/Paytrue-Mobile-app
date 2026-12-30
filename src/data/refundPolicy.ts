@@ -1,0 +1,187 @@
+import type { PolicyDocument } from '@/modules/legal/types/policy.types';
+
+export const refundPolicy: PolicyDocument = {
+  id: 'refund',
+  title: 'Refund Policy',
+  shortTitle: 'Refunds',
+  subtitle:
+    'How Goodlinks Services Private Limited processes refunds for PayTrue transactions',
+  icon: 'cash-refund',
+  accent: '#059669',
+  lastUpdated: '16/06/2026',
+  sections: [
+    {
+      id: 'introduction',
+      title: '1. Introduction',
+      icon: 'information-outline',
+      content: [
+        'Effective Date: 01/05/2026',
+        'Last Updated: 16/06/2026',
+        'This Refund Policy ("Policy") outlines the terms under which Goodlinks Services Private Limited. we, processes refunds for transactions conducted through our financial platform and related services DMT, AePS, mATM, BBPS, CMS.',
+        'By using our Services, you agree to this Refund Policy.',
+      ],
+    },
+    {
+      id: 'scope',
+      title: '2. Scope of Refunds',
+      icon: 'file-document-outline',
+      content: [
+        'Refunds may apply to:',
+        'Failed or unsuccessful transactions',
+        'Duplicate payments',
+        'Unauthorized transactions (subject to verification)',
+        'Incorrect transaction amounts',
+        'Service fees (in limited cases, as described below)',
+      ],
+    },
+    {
+      id: 'non-refundable',
+      title: '3. Non-Refundable Transactions',
+      icon: 'cancel',
+      content: [
+        'The following transactions are generally non-refundable:',
+        'Successfully completed payments to third parties',
+        'Peer-to-peer transfers initiated by the user',
+        'Charges for completed financial services, subscriptions, or processing fees unless otherwise stated',
+        'Losses arising from incorrect information entered by the user',
+        'Transactions completed successfully through banking or payment networks',
+      ],
+    },
+    {
+      id: 'failed-pending',
+      title: '4. Failed or Pending Transactions',
+      icon: 'close-circle-outline',
+      content: [
+        'If a transaction fails but the amount is debited from your account, the refund will generally be processed automatically.',
+        'Refund timelines depend on banking partners and payment service providers and may take 5–10 business days.',
+      ],
+    },
+    {
+      id: 'duplicate',
+      title: '5. Duplicate Transactions',
+      icon: 'content-duplicate',
+      content: [
+        'If you are charged more than once for the same transaction:',
+        'Report the issue within 7 days of the transaction date.',
+        'Verified duplicate charges will be refunded to the original payment source.',
+      ],
+    },
+    {
+      id: 'unauthorized',
+      title: '6. Unauthorized Transactions',
+      icon: 'shield-alert-outline',
+      content: [
+        'If you notice an unauthorized transaction:',
+        'Notify us immediately at care@paytrue.co.in or +91 9811207438.',
+        'We may temporarily restrict account access for security purposes.',
+        'Refunds will be processed only after successful verification and investigation, subject to applicable laws and regulatory requirements.',
+      ],
+    },
+    {
+      id: 'request-refund',
+      title: '7.1 How to Request a Refund',
+      icon: 'email-outline',
+      content: [
+        'You can request a refund by:',
+        'Contacting Customer Support via email or phone',
+        'Submitting a refund request through our website or application (where available)',
+        'Please provide:',
+        'Transaction ID',
+        'Date and amount of transaction',
+        'Reason for refund request',
+        'Supporting documents, if required',
+      ],
+    },
+    {
+      id: 'verification',
+      title: '7.2 Verification',
+      icon: 'check-decagram-outline',
+      content: [
+        'All refund requests are subject to:',
+        'Identity verification',
+        'Transaction validation',
+        'Fraud prevention and risk assessment checks',
+      ],
+    },
+    {
+      id: 'timelines',
+      title: '8. Refund Timelines',
+      icon: 'clock-outline',
+      content: [
+        'Wallet Refunds: 1–3 Business Days',
+        'Bank Account/Card Refunds: 5–10 Business Days',
+        'International Transactions: 7–15 Business Days',
+        'Delays may occur due to banks, payment gateways, card networks, or regulatory reviews.',
+      ],
+    },
+    {
+      id: 'chargebacks',
+      title: '9. Chargebacks',
+      icon: 'bank-transfer',
+      content: [
+        'If you initiate a chargeback through your bank or card issuer, we reserve the right to:',
+        'Investigate the claim',
+        'Request supporting documentation',
+        'Suspend or restrict your account during investigation',
+        'Misuse of chargeback procedures may result in account suspension or termination.',
+      ],
+    },
+    {
+      id: 'service-fees',
+      title: '10. Service Fees',
+      icon: 'currency-inr',
+      content: [
+        'Convenience fees, platform fees, and processing charges are generally non-refundable except when:',
+        'The transaction fails due to a technical issue.',
+        'An error occurs on our platform.',
+        'Refund is required by applicable law or regulatory authority.',
+      ],
+    },
+    {
+      id: 'third-party',
+      title: '11. Third-Party Services',
+      icon: 'lan',
+      content: [
+        'For transactions involving third-party merchants, banks, financial institutions, or payment service providers:',
+        'Refunds may be subject to their respective policies and timelines.',
+        'Goodlinks Services Private Limited acts only as an intermediary where applicable.',
+      ],
+    },
+    {
+      id: 'compliance',
+      title: '12. Compliance and Regulatory Requirements',
+      icon: 'gavel',
+      content: [
+        'Refunds are processed in accordance with:',
+        'Applicable laws of India',
+        'Anti-Money Laundering (AML) regulations',
+        'RBI guidelines (where applicable)',
+        'Payment network and banking partner rules',
+      ],
+    },
+    {
+      id: 'changes',
+      title: '13. Changes to This Policy',
+      icon: 'update',
+      content: [
+        'Goodlinks Services Private Limited reserves the right to modify or update this Refund Policy at any time.',
+        'Any changes will be published on our website with the revised Last Updated date.',
+      ],
+    },
+    {
+      id: 'contact',
+      title: '14. Contact Information',
+      icon: 'phone-outline',
+      content: [
+        'For refund-related inquiries, please contact:',
+        'Goodlinks Services Private Limited',
+        'CIN: U70200UW2026PTC250723',
+        'Website: paytrue.co.in',
+        'Email: care@paytrue.co.in',
+        'Phone: +91 9811207438',
+        'Registered Office Address:',
+        'F No GF2, P No B 305 Block B, New Panchwati Colony, Ghaziabad, Ghaziabad – 201001, Uttar Pradesh, India',
+      ],
+    },
+  ],
+};

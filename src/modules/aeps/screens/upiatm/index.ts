@@ -1,0 +1,10 @@
+export { UpiAtmMobileScreen } from '@/modules/aeps/screens/upiatm/UpiAtmMobileScreen';
+export { UpiAtmAmountScreen } from '@/modules/aeps/screens/upiatm/UpiAtmAmountScreen';
+export { UpiAtmConfirmScreen } from '@/modules/aeps/screens/upiatm/UpiAtmConfirmScreen';
+export { UpiAtmQrScreen } from '@/modules/aeps/screens/upiatm/UpiAtmQrScreen';
+export { UpiAtmGuideScreen } from '@/modules/aeps/screens/upiatm/UpiAtmGuideScreen';
+export { UpiAtmProcessingScreen } from '@/modules/aeps/screens/upiatm/UpiAtmProcessingScreen';
+export { UpiAtmSuccessScreen } from '@/modules/aeps/screens/upiatm/UpiAtmSuccessScreen';
+export { UpiAtmFailedScreen } from '@/modules/aeps/screens/upiatm/UpiAtmFailedScreen';
+export { UpiAtmLedgerScreen } from '@/modules/aeps/screens/upiatm/UpiAtmLedgerScreen';
+export { UpiAtmLedgerDetailScreen } from '@/modules/aeps/screens/upiatm/UpiAtmLedgerDetailScreen';
